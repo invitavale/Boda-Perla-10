@@ -24,17 +24,56 @@
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./regalo-modal.css?v=2" />
     <link rel="stylesheet" href="./sobre.css?v=1" />
-  <script type="module" crossorigin src="./assets/index-CnAnG0u7-v2.js"></script>
+    <link rel="stylesheet" href="./invitado.css?v=1" />
+  <script type="module" crossorigin src="./assets/index-CnAnG0u7-v3.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BDx4g4Im.css">
 </head>
 
-  <body>
+  <body data-iv-fecha="2027-12-31T17:00:00-04:00">
     <!-- Entrada animada: sobre blanco con sello dorado (sobre.js). Iniciales, nombres y fecha se cambian en CONFIG -->
     <div id="introVideo" class="intro-video sobre">
       <canvas id="sobreLienzo" aria-hidden="true"></canvas>
       <button id="sobreAbrir" type="button" aria-label="Toca para abrir la invitación de Rafael y Juana">Toca para abrir</button>
     </div>
     <div id="root"></div>
+
+    <!-- Invitado y confirmación (panel de Invitavale). Al entrar, estas dos secciones se colocan antes del pie -->
+    <div id="ivGuardado" hidden>
+      <!-- solo sale con el enlace personal (?i=CODIGO) -->
+      <section class="iv-seccion iv-invitado" data-iv-solo="personal" hidden>
+        <p class="iv-frase">Nuestra felicidad no estaría completa sin ti en nuestra celebración:</p>
+        <div class="iv-marco"><h3 class="iv-nombre" data-iv="nombre"></h3></div>
+        <p class="iv-texto">Pases asignados con mucho cariño:</p>
+        <p class="iv-numero" id="ivNumero"></p>
+        <p class="iv-texto" id="ivValida"></p>
+        <div class="iv-sombra" aria-hidden="true"></div>
+      </section>
+      <section class="iv-seccion iv-confirma" id="confirmar">
+        <h3 class="iv-titulo">Confirma tu Asistencia</h3>
+        <p class="iv-texto">Comparte este hermoso momento con nosotros</p>
+        <div id="iv-confirmar" data-placeholder="Déjanos un mensaje (opcional)"></div>
+        <div class="iv-sombra" aria-hidden="true"></div>
+      </section>
+    </div>
+    <script>
+      (function () {
+        var g = document.getElementById('ivGuardado'), root = document.getElementById('root');
+        function colocar() {
+          var pie = root.querySelector('footer'); if (!pie) return false;
+          while (g.firstElementChild) pie.parentNode.insertBefore(g.firstElementChild, pie);
+          g.remove(); return true;
+        }
+        if (!colocar()) { var o = new MutationObserver(function () { if (colocar()) o.disconnect(); }); o.observe(root, { childList: true, subtree: true }); }
+        document.addEventListener('invitavale:listo', function (e) {
+          if (!e.detail) return;
+          var n = e.detail.lugares;
+          document.getElementById('ivNumero').textContent = n;
+          document.getElementById('ivValida').textContent = 'Invitación válida para ' + (n === 1 ? 'una persona.' : n + ' personas.');
+          document.documentElement.classList.add('con-invitado');
+          if (e.detail.nombre.length > 24) document.documentElement.classList.add('nombre-largo');
+        });
+      })();
+    </script>
     <script>
       // El toque que abre el sobre también pulsa "Ingresar con música" de la
       // invitación, que queda tapada debajo: así la canción arranca en iPhone.
@@ -50,5 +89,6 @@
     </script>
     <script src="./sobre.js?v=1" onerror="document.getElementById('introVideo').remove();document.documentElement.classList.remove('sobre-activa')"></script>
     <script src="./regalo-modal.js?v=2"></script>
+    <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
   </body>
 </html>

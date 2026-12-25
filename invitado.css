@@ -1,0 +1,17 @@
+/* Invitado y confirmación (panel de Invitavale) */
+.iv-seccion { padding: 4rem 1.25rem 0; text-align: center; background: #fff; }
+.iv-sombra { height: 2.5rem; margin: 3.2rem -1.25rem 0; pointer-events: none; background: radial-gradient(ellipse 40% 100% at 50% 100%, rgba(0,0,0,.13) 0%, transparent 70%); }
+.iv-titulo { font: italic 400 1.875rem/1.2 'Playfair Display', serif; color: #b8821a; margin: 0 0 .6rem; }
+.iv-texto { font: 400 .92rem/1.5 Lato, sans-serif; color: #7a6a55; margin: 0; }
+.iv-confirma > .iv-texto { margin-bottom: 1.5rem; }
+.iv-frase { font: italic 400 1.2rem/1.45 'Cormorant Garamond', serif; color: #5f5242; max-width: 21rem; margin: 0 auto 1.4rem; text-wrap: balance; }
+.iv-marco { width: fit-content; min-width: 10rem; max-width: min(100%, 34rem); margin: 0 auto 1.5rem; padding: .85rem .6rem 1rem; border-top: 1px solid #c4a96a; border-bottom: 1px solid #c4a96a; }
+.iv-nombre { font: italic 400 1.95rem/1.25 'Playfair Display', serif; color: #b8821a; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.nombre-largo .iv-nombre { font-size: 1.6rem; }
+.iv-numero { width: 3rem; height: 3rem; margin: .7rem auto; display: grid; place-items: center; border-radius: 50%; background: #b8821a; color: #fff; font: 600 1.4rem/1 'Playfair Display', serif; font-variant-numeric: lining-nums; }
+
+#iv-confirmar { --iv-acento: #b8821a; --iv-sobre: #fff; --iv-suave: #7a6a55; --iv-borde: #d9c79c; --iv-fondo: #fff; --iv-radio: 12px; --iv-titulo: 'Playfair Display', serif; color: #4b4136; font-family: Lato, sans-serif; }
+#iv-confirmar .iv-h { font-style: italic; color: #b8821a; font-size: 1.5em; }
+#iv-confirmar .iv-btn { font-weight: 400; }
+#iv-confirmar .iv-caja { background: #f9f5ec; }
+@media (min-width: 768px) { .iv-titulo { font-size: 2.25rem; } .iv-nombre { font-size: 2.4rem; } .nombre-largo .iv-nombre { font-size: 2rem; } }
