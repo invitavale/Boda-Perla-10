@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="sobre-activa">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://invitavale.com/Boda-Perla-10/" />
     <meta property="og:title" content="Rafael & Juana · ¡Nos casamos!" />
-    <meta property="og:description" content="Te invitamos a celebrar nuestra boda 💍" />
+    <meta property="og:description" content="31 de diciembre de 2027 · Te invitamos a celebrar nuestra boda 💍" />
     <meta property="og:image" content="https://invitavale.com/Boda-Perla-10/og-portada.jpg?v=1" />
     <meta property="og:image:secure_url" content="https://invitavale.com/Boda-Perla-10/og-portada.jpg?v=1" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -21,14 +21,34 @@
     <meta name="twitter:image" content="https://invitavale.com/Boda-Perla-10/og-portada.jpg?v=1" />
 
     <!-- Módulo compartido: Regalos (datos bancarios / mesa de regalos) -->
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./regalo-modal.css?v=2" />
-  <script type="module" crossorigin src="./assets/index-CnAnG0u7.js"></script>
+    <link rel="stylesheet" href="./sobre.css?v=1" />
+  <script type="module" crossorigin src="./assets/index-CnAnG0u7-v2.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BDx4g4Im.css">
 </head>
 
   <body>
+    <!-- Entrada animada: sobre blanco con sello dorado (sobre.js). Iniciales, nombres y fecha se cambian en CONFIG -->
+    <div id="introVideo" class="intro-video sobre">
+      <canvas id="sobreLienzo" aria-hidden="true"></canvas>
+      <button id="sobreAbrir" type="button" aria-label="Toca para abrir la invitación de Rafael y Juana">Toca para abrir</button>
+    </div>
     <div id="root"></div>
+    <script>
+      // El toque que abre el sobre también pulsa "Ingresar con música" de la
+      // invitación, que queda tapada debajo: así la canción arranca en iPhone.
+      (function () {
+        var intro = document.getElementById('introVideo');
+        function entrar() {
+          var b = Array.prototype.find.call(document.querySelectorAll('#root button'), function (x) { return /Ingresar con música/.test(x.textContent); });
+          if (b) b.click(); else setTimeout(entrar, 150);
+        }
+        intro.addEventListener('sobre:abre', entrar);
+        intro.addEventListener('sobre:fin', function () { intro.remove(); document.documentElement.classList.remove('sobre-activa'); });
+      })();
+    </script>
+    <script src="./sobre.js?v=1" onerror="document.getElementById('introVideo').remove();document.documentElement.classList.remove('sobre-activa')"></script>
     <script src="./regalo-modal.js?v=2"></script>
   </body>
 </html>
