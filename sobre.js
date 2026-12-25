@@ -289,7 +289,7 @@ function pintar(){
 
 let ant=0,len=0,cu=0;const prueba=location.hash==='#prueba';
 function cuadro(k){if(prueba)return;const dt=Math.min(.05,(k-ant)/1000||.016);ant=k;avanza(dt);pintar();len+=dt;
-  if(++cu===40){if(len/cu>.026&&cal>.62){cal*=.82;medir()}len=cu=0}
+  if(++cu===40){if(len/cu>.026&&cal>.62){cal*=.82;medir();pintar()}len=cu=0}
   if(t0>=0&&T-t0>FINZ){avisa('sobre:fin');return}
   requestAnimationFrame(cuadro)}
 function abrir(){if(T<.5||t0>=0)return;t0=T;esc.classList.add('abierto');avisa('sobre:abre')}
