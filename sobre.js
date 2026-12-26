@@ -4,8 +4,8 @@
    Para otra pareja solo se cambia este bloque.
    ========================================================= */
 const CONFIG={
-  inicial:'R&J',              // iniciales grabadas en el sello
-  nombres:'Rafael & Juana', fecha:'31 · 12 · 2027',
+  inicial:'J&Y',              // iniciales grabadas en el sello
+  nombres:'Juan & Yerianny', fecha:'31 · 12 · 2027',
   papel:[1.030,0.885,0.790],  // color del sobre (RGB lineal, 0 a 1)
   forro:[0.560,0.440,0.270],  // color por dentro
   lacre:[0.60,0.38,0.13],     // color del sello al partirse
